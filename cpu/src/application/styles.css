@@ -1,0 +1,21 @@
+.root {
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-font-size: 14px;
+}
+
+.text-field {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+}
+
+.label {
+    -fx-font-size: 14px;
+}
+
+.chart-bar {
+    -fx-bar-fill: #00ff00;
+}

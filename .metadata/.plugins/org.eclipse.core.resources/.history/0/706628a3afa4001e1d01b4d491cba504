@@ -1,0 +1,33 @@
+package practice;
+
+public class GrosoryShop {
+
+	public void typeOfMeet(int goat,int sheep,int meet) {
+		
+		
+	}
+	public void rice() {
+		
+		int basmati;
+		int toota;
+		int naya;
+		
+	}
+	public int erningOfGrosory(int goat,int sheep,int meet) {
+		int totalEarning= goat + sheep + meet;
+		
+		return totalEarning;
+	}
+	
+	
+	public static void main(String[] args) {
+		GrosoryShop g = new GrosoryShop();
+		
+		g.typeOfMeet(20,50,30);
+		g.rice();
+		g.erningOfGrosory(20,50,30)
+		
+
+	}
+
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.BarChart?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="application.SortingVisualizerController">
+    <children>
+        <VBox fx:id="sortingContainer">
+            <!-- This is where your SortBox elements will be added -->
+        </VBox>
+        <BarChart fx:id="barChart" prefWidth="600" styleClass="chart-bar">
+    <!-- BarChart configuration here -->
+</BarChart>
+    </children>
+</VBox>

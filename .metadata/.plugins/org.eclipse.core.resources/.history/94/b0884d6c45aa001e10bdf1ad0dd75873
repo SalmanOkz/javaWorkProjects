@@ -1,0 +1,22 @@
+package linklist;
+
+public class Main {
+
+	public static void main(String[] args) {
+		DoublyLiskedList D = new DoublyLiskedList();
+		
+		D.insertAtBegining(4);
+		D.insertAtBegining(44);
+		D.insertAtBegining(54);
+		
+		System.out.println("Display Forward :");
+		D.displayForward();
+		
+		
+		
+		
+		
+		
+	}
+
+}

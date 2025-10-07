@@ -1,0 +1,155 @@
+package application;
+
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
+import java.util.Arrays;
+import java.util.Random;
+
+public class SortingVisualizerApp extends Application {
+
+    private static final int LIST_SIZE = 10; // You can adjust the size
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("Sorting Visualizer");
+
+        // Part 1: Skeleton GUI
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(10, 10, 10, 10));
+        grid.setVgap(8);
+        grid.setHgap(10);
+
+        Label algorithmLabel = new Label("Select Algorithm:");
+        GridPane.setConstraints(algorithmLabel, 0, 0);
+
+        ComboBox<String> algorithmComboBox = new ComboBox<>();
+        algorithmComboBox.getItems().addAll("Insertion Sort", "Selection Sort", "Quick Sort",
+                "Merge Sort", "Heap Sort", "Radix Sort");
+        algorithmComboBox.setValue("Insertion Sort");
+        GridPane.setConstraints(algorithmComboBox, 1, 0);
+
+        Button generateButton = new Button("Generate Lists");
+        GridPane.setConstraints(generateButton, 0, 1);
+
+        Button sortButton = new Button("Sort");
+        GridPane.setConstraints(sortButton, 1, 1);
+
+        TextArea outputTextArea = new TextArea();
+        outputTextArea.setEditable(false);
+        outputTextArea.setMinHeight(200);
+        GridPane.setConstraints(outputTextArea, 0, 2, 2, 1);
+
+        grid.getChildren().addAll(algorithmLabel, algorithmComboBox, generateButton, sortButton, outputTextArea);
+
+        Scene scene = new Scene(grid, 300, 300);
+        primaryStage.setScene(scene);
+
+        // Part 2: Generate Lists
+        ListGenerator listGenerator = new ListGenerator();
+
+        // Part 3: Implement Sorting Algorithms
+        SortingAlgorithms sortingAlgorithms = new SortingAlgorithms();
+
+        // Part 4: Event Handlers
+        generateButton.setOnAction(e -> {
+            int[] inOrder = listGenerator.generateInOrderList(LIST_SIZE);
+            int[] reverseOrder = listGenerator.generateReverseOrderList(LIST_SIZE);
+            int[] almostOrder = listGenerator.generateAlmostOrderList(LIST_SIZE);
+            int[] random = listGenerator.generateRandomList(LIST_SIZE);
+
+            outputTextArea.clear();
+            outputTextArea.appendText("In Order List: " + Arrays.toString(inOrder) + "\n\n");
+            outputTextArea.appendText("Reverse Order List: " + Arrays.toString(reverseOrder) + "\n\n");
+            outputTextArea.appendText("Almost Order List: " + Arrays.toString(almostOrder) + "\n\n");
+            outputTextArea.appendText("Random List: " + Arrays.toString(random));
+        });
+
+        sortButton.setOnAction(e -> {
+            String selectedAlgorithm = algorithmComboBox.getValue();
+            int[] listToSort = {}; // Set the appropriate list based on your choice
+
+            // Call the corresponding sorting algorithm
+            switch (selectedAlgorithm) {
+                case "Insertion Sort":
+                    sortingAlgorithms.insertionSort(listToSort);
+                    break;
+                case "Selection Sort":
+                    sortingAlgorithms.selectionSort(listToSort);
+                    break;
+                case "Quick Sort":
+                    sortingAlgorithms.quickSort(listToSort, 0, listToSort.length - 1);
+                    break;
+                case "Merge Sort":
+                    sortingAlgorithms.mergeSort(listToSort, 0, listToSort.length - 1);
+                    break;
+                case "Heap Sort":
+                    sortingAlgorithms.heapSort(listToSort);
+                    break;
+                case "Radix Sort":
+                    sortingAlgorithms.radixSort(listToSort);
+                    break;
+            }
+
+            outputTextArea.clear();
+            outputTextArea.appendText(selectedAlgorithm + " Result: " + Arrays.toString(listToSort));
+        });
+
+        primaryStage.show();
+    }
+}
+
+class ListGenerator {
+    private Random random = new Random();
+
+    public int[] generateInOrderList(int size) {
+        int[] list = new int[size];
+        for (int i = 0; i < size; i++) {
+            list[i] = i;
+        }
+        return list;
+    }
+
+    public int[] generateReverseOrderList(int size) {
+        int[] list = new int[size];
+        for (int i = 0; i < size; i++) {
+            list[i] = size - i - 1;
+        }
+        return list;
+    }
+
+    public int[] generateAlmostOrderList(int size) {
+        int[] list = generateInOrderList(size);
+        // Shuffle the array to make it almost ordered
+        for (int i = 0; i < size / 10; i++) {
+            int index1 = random.nextInt(size);
+            int index2 = random.nextInt(size);
+            // Swap elements at index1 and index2
+            int temp = list[index1];
+            list[index1] = list[index2];
+            list[index2] = temp;
+        }
+        return list;
+    }
+
+    public int[] generateRandomList(int size) {
+        int[] list = new int[size];
+        for (int i = 0; i < size; i++) {
+            list[i] = random.nextInt(100); // You can adjust the upper bound
+        }
+        return list;
+    }
+}
+
+class SortingAlgorithms {
+    // Implement sorting algorithms (Insertion, Selection, Quick, Merge, Heap, Radix)
+    // ...
+}

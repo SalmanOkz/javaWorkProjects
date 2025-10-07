@@ -1,0 +1,31 @@
+.root {
+    -fx-background-color: #2E2E2E; /* Dark gray background */
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-background-color: #434343; /* Dark gray button background */
+}
+
+.text-field {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-background-color: #434343; /* Dark gray text field background */
+}
+
+.text-area {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-background-color: #434343; /* Dark gray text area background */
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+}
+
+.chart-bar {
+    -fx-bar-fill: #00ff00; /* Green bar color */
+}

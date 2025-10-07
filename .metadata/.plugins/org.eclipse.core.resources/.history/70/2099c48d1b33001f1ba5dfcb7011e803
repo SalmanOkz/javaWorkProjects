@@ -1,0 +1,89 @@
+package daa;
+
+import java.util.*;
+import java.awt.geom.Line2D;
+import java.awt.geom.Point2D;
+
+public class ErgonomicArchitecture {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input number of coordinates for floor plan
+        System.out.println("Enter number of coordinates for floor plan:");
+        int m = sc.nextInt();
+
+        // Input coordinates of floor plan in clockwise order
+        List<Point2D.Double> floorPlan = new ArrayList<>();
+        System.out.println("Please enter each coordinate in clockwise order:");
+        for (int i = 0; i < m; i++) {
+            double x = sc.nextDouble();
+            double y = sc.nextDouble();
+            floorPlan.add(new Point2D.Double(x, y));
+        }
+
+        // Input number of light fixtures and switches
+        System.out.println("Enter number of light fixtures and switches:");
+        int n = sc.nextInt();
+
+        // Input coordinates of each light fixture
+        List<Point2D.Double> lightFixtures = new ArrayList<>();
+        System.out.println("Please enter each coordinate of each light fixture:");
+        for (int i = 0; i < n; i++) {
+            double x = sc.nextDouble();
+            double y = sc.nextDouble();
+            lightFixtures.add(new Point2D.Double(x, y));
+        }
+
+        // Input coordinates of each switch
+        List<Point2D.Double> switches = new ArrayList<>();
+        System.out.println("Please enter each coordinate of each switch:");
+        for (int i = 0; i < n; i++) {
+            double x = sc.nextDouble();
+            double y = sc.nextDouble();
+            switches.add(new Point2D.Double(x, y));
+        }
+
+        // Check ergonomics
+        int ergonomicCount = 0;
+
+        for (Point2D.Double fixture : lightFixtures) {
+            boolean hasLoS = false;
+            for (Point2D.Double sw : switches) {
+                if (lineOfSight(fixture, sw, floorPlan)) {
+                    hasLoS = true;
+                    break;
+                }
+            }
+            if (hasLoS) {
+                ergonomicCount++;
+            }
+        }
+        
+
+        // Output the result
+        if (ergonomicCount == n) {
+            System.out.println("Given floor plan is ergonomic.");
+        } else {
+            System.out.printf("Given floor plan is not ergonomic. Only %d out of %d light fixtures can have LoS to switches. (%d < %d)\n", ergonomicCount, n, ergonomicCount, n);
+        }
+
+        sc.close();
+    }
+
+    private static boolean lineOfSight(Point2D.Double fixture, Point2D.Double sw, List<Point2D.Double> floorPlan) {
+        Line2D.Double line = new Line2D.Double(fixture, sw);
+
+        for (int i = 0; i < floorPlan.size(); i++) {
+            Point2D.Double p1 = floorPlan.get(i);
+            Point2D.Double p2 = floorPlan.get((i + 1) % floorPlan.size());
+
+            Line2D.Double edge = new Line2D.Double(p1, p2);
+            if (line.intersectsLine(edge)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}

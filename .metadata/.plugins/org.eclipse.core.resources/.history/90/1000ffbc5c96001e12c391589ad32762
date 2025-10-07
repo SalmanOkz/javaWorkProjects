@@ -1,0 +1,35 @@
+package justChecking;
+import java.util.*;
+
+public class Check {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter row");
+		int row = sc.nextInt();
+		System.out.println("Enter cols");
+		int col = sc.nextInt();
+		
+		sc.nextLine();
+		
+		char [][] arr = new char[row][col];
+		System.out.println("Print the element of 2D array:");
+		for(int i = 0 ; i < arr.length; i++) {
+			for(int j = 0 ; j < arr.length; j++) {
+				System.out.println("Elemtn of arrays are: " +"[" + i +"]" + "["+j +"]");
+				arr[i][j] = sc.nextLine().charAt(0);
+			}
+		}
+		
+		System.out.println("\n2D Array (Matrix Format):");
+		for(int i = 0 ; i < arr.length; i++) {
+			for(int j = 0 ; j < arr.length; j++) {
+				System.out.print(arr[i][j]+  "\t");
+				
+			}System.out.println();
+			
+		}
+
+	}
+
+}

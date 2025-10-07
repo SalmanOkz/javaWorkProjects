@@ -1,0 +1,82 @@
+package linklist;
+
+public class LinkedList {
+	
+	
+	Node head;
+	
+	 public LinkedList() {
+	        this.head = null;
+	    }
+
+	    // Insert Last (Append) Algorithm Implementation
+	    public void insertLast(int value) {
+	        Node newNode = new Node(value);
+	        if (head == null) {
+	            head = newNode;
+	        } else {
+	            Node current = head;
+	            while (current.next != null) {
+	                current = current.next;
+	            }
+	            current.next = newNode;
+	        }
+	    }
+
+	    // Delete Last Algorithm Implementation
+	    public void deleteLast() {
+	        if (head == null) {
+	            System.out.println("List is empty, nothing to delete.");
+	            return;
+	        }
+
+	        if (head.next == null) {
+	            // Only one node in the list
+	            head = null;
+	        } else {
+	            Node current = head;
+	            Node previous = null;
+
+	            while (current.next != null) {
+	                previous = current;
+	                current = current.next;
+	            }
+
+	            previous.next = null;
+	        }
+	    }
+
+	    // Display the linked list
+	    public void display() {
+	        Node current = head;
+	        while (current != null) {
+	            System.out.print(current.data + " ");
+	            current = current.next;
+	        }
+	        System.out.println();
+	    }
+	}
+
+	public class Main {
+	    public static void main(String[] args) {
+	        LinkedList linkedList = new LinkedList();
+
+	        // Inserting nodes at the end
+	        linkedList.insertLast(1);
+	        linkedList.insertLast(2);
+	        linkedList.insertLast(3);
+
+	        // Displaying the linked list
+	        System.out.println("Linked List: ");
+	        linkedList.display();
+
+	        // Deleting the last node
+	        linkedList.deleteLast();
+
+	        // Displaying the linked list after deletion
+	        System.out.println("Linked List after deletion: ");
+	        linkedList.display();
+	    }
+
+}
+//Write an algorithm for insertion on linked list on insert last and delete last node.
